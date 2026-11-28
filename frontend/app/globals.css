@@ -450,7 +450,6 @@ section[id], footer[id] { scroll-margin-top: 92px; }
 .entry-footer { margin-top: 24px; padding-top: 17px; border-top: 1px solid var(--line); font-size: .92rem; line-height: 1.5; color: var(--muted); }
 .entry-footer p { margin: 0 0 8px; }
 .entry-footer a { color: var(--pine); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
-.entry-demo { display: inline-block; }
 @media (max-width: 730px) {
   .entry-shell { max-width: 480px; grid-template-columns: minmax(0, 1fr); }
   .entry-art { display: none; }

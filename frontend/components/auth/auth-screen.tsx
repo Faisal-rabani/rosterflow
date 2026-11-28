@@ -35,7 +35,6 @@ export function AuthScreen({ signup = false, message, invalid = false }: {
             <p>{signup ? "Already have an account?" : "New to RosterFlow?"}{" "}
               <Link href={signup ? "/login" : "/signup"}>{signup ? "Sign in" : "Create an account"}</Link>
             </p>
-            {!signup && <Link className="entry-demo" href="/dashboard">Explore the demo <span aria-hidden="true">↗</span></Link>}
           </div>
         </section>
       </div>
