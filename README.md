@@ -47,8 +47,18 @@ In frontend/.env.local set ROSTERFLOW_WEB_ORIGIN to the exact site origin you
 open. Run both dev servers. Use /login to enter the manager workspace.
 The public sample dashboard is still available without signing in.
 
-Claude MCP is disabled in password-only mode. Its implementation remains for
-a future separately authorized connector.
+### Claude Code MCP
+
+After applying the Prisma migrations, sign in and open Claude integration in
+the manager workspace. Create a read-only token or enable draft saving.
+Use the displayed HTTP configuration in Claude Code and set ROSTERFLOW_MCP_TOKEN
+in the terminal that launches it. Use the deployed API HTTPS address as the
+MCP endpoint. Tokens are scoped to the manager's organization, expire after
+seven days, and can be revoked. The server stores their hashes only.
+
+The token authorizes RosterFlow tools. It is not an Anthropic API key. This
+setup is for Claude Code with a custom Authorization header. Claude.ai web
+connector support requires a separate OAuth integration.
 
 To load the optional fictional workforce into the default demo organization,
 run node --env-file=.env prisma/seed.ts from backend/ after the migration.

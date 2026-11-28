@@ -36,6 +36,7 @@ model Membership {
   subject        String
   role           Role
   organization   Organization @relation(fields: [organizationId], references: [id])
+  mcpCredential McpCredential?
   @@id([organizationId, subject])
 }
 
@@ -172,4 +173,14 @@ model LoginAttempt {
   lockedUntil DateTime?
   expiresAt   DateTime
   @@index([expiresAt])
+}
+
+model McpCredential {
+  organizationId String
+  subject        String
+  digest         String   @unique
+  expiresAt      DateTime
+  canSaveDrafts  Boolean
+  member         Membership @relation(fields: [organizationId, subject], references: [organizationId, subject], onDelete: Cascade)
+  @@id([organizationId, subject])
 }

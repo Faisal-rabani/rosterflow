@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { Prisma } from "@prisma/client";
 import { z } from "zod";
+import { getMcpCredential, issueMcpCredential, revokeMcpCredential } from "./mcp-credentials.ts";
 import { passwordActor } from "./password.ts";
 import { assignmentSchema, availability, db, editDraft, generateDraft, monthSchema, restoreDraft, rosterDetails, transition, workforce, WorkspaceError } from "./rosters.ts";
 
@@ -10,6 +11,18 @@ workspace.use(async (request, response, next) => {
     response.locals.actor = await passwordActor(request.get("authorization"));
     next();
   } catch (error) { next(error); }
+});
+
+workspace.get("/mcp-token", async (_request, response) => {
+  response.set("Cache-Control", "no-store").json(await getMcpCredential(response.locals.actor));
+});
+workspace.post("/mcp-token", async (request, response) => {
+  const { canSaveDrafts } = z.object({ canSaveDrafts: z.boolean() }).parse(request.body);
+  response.set("Cache-Control", "no-store").status(201).json(await issueMcpCredential(response.locals.actor, canSaveDrafts));
+});
+workspace.delete("/mcp-token", async (_request, response) => {
+  await revokeMcpCredential(response.locals.actor);
+  response.sendStatus(204);
 });
 
 workspace.get("/workforce", async (request, response) => {
@@ -130,6 +143,3 @@ workspace.use((error: unknown, _request: unknown, response: import("express").Re
   console.error("Workspace request failed", error instanceof Error ? error.name : "Unknown error");
   response.status(500).json({ error: "Workspace request failed" });
 });
-
-
-

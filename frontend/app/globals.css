@@ -500,3 +500,5 @@ section[id], footer[id] { scroll-margin-top: 92px; }
   }
   .manager-account > a { display: none; }
 }
+
+.mcp-config { overflow: auto; border-radius: 8px; background: #132e26; color: #eff5dc; padding: 14px; }

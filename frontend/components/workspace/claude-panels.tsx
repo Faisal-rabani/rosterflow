@@ -10,10 +10,6 @@ export function ClaudePanels() {
   return (
     <>
       <section className="workspace-panel">
-        <h2>Connect RosterFlow</h2>
-        <p>The Claude connector is disabled. The manager workspace uses email and password, and MCP needs separate client authorization before it can be enabled.</p>
-      </section>
-      <section className="workspace-panel">
         <h2>Available tools</h2>
         <dl>{tools.map(([name, description]) => <div key={name}><dt><code>{name}</code></dt><dd>{description}</dd></div>)}</dl>
       </section>

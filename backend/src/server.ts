@@ -1,3 +1,4 @@
+import { mountMcp } from "./workspace/mcp.ts";
 import { workspace } from "./workspace/routes.ts";
 import { sessions } from "./workspace/password.ts";
 import express from "express";
@@ -6,6 +7,7 @@ import { generateRoster } from "./scheduling/generate-roster.ts";
 const app = express();
 app.use(express.json({ limit: "1mb" }));
 app.use("/session", sessions);
+mountMcp(app);
 app.use("/workspace", workspace);
 const onRender = process.env.RENDER === "true";
 const port = Number(process.env.PORT ?? (onRender ? 10000 : 4000));
