@@ -1,0 +1,175 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  EMPLOYEE
+}
+
+enum RosterStatus {
+  DRAFT
+  REVIEW
+  PUBLISHED
+  SUPERSEDED
+}
+
+model Organization {
+  id          String @id @default(cuid())
+  name        String
+  members     Membership[]
+  pods        Pod[]
+  employees   Employee[]
+  brands      Brand[]
+  rosters     Roster[]
+}
+
+model Membership {
+  organizationId String
+  subject        String
+  role           Role
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  @@id([organizationId, subject])
+}
+
+model Pod {
+  id             String @id @default(cuid())
+  organizationId String
+  name           String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  employees      Employee[]
+  @@unique([organizationId, id])
+  @@unique([organizationId, name])
+}
+
+model Employee {
+  id             String @id @default(cuid())
+  organizationId String
+  podId          String
+  name           String
+  weeklyOffs     Int[]
+  active         Boolean @default(true)
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  pod            Pod @relation(fields: [organizationId, podId], references: [organizationId, id])
+  eligibility    Eligibility[]
+  leave          Leave[]
+  assignments    Assignment[]
+  @@unique([organizationId, id])
+}
+
+model Brand {
+  id             String @id @default(cuid())
+  organizationId String
+  name           String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  processes      Process[]
+  @@unique([organizationId, id])
+  @@unique([organizationId, name])
+}
+
+model Process {
+  id             String @id @default(cuid())
+  organizationId String
+  brandId        String
+  name           String
+  operatingDays  Int[]
+  closedDates    DateTime[] @db.Date
+  minimumStaff   Int
+  brand          Brand @relation(fields: [organizationId, brandId], references: [organizationId, id])
+  eligibility    Eligibility[]
+  assignments    Assignment[]
+  @@unique([organizationId, id])
+  @@unique([organizationId, brandId, name])
+}
+
+model Eligibility {
+  organizationId String
+  employeeId     String
+  processId      String
+  employee       Employee @relation(fields: [organizationId, employeeId], references: [organizationId, id])
+  process        Process @relation(fields: [organizationId, processId], references: [organizationId, id])
+  @@id([organizationId, employeeId, processId])
+}
+
+model Leave {
+  id             String @id @default(cuid())
+  organizationId String
+  employeeId     String
+  from           DateTime @db.Date
+  through        DateTime @db.Date
+  approved       Boolean @default(false)
+  employee       Employee @relation(fields: [organizationId, employeeId], references: [organizationId, id])
+  @@index([organizationId, employeeId, from, through])
+}
+
+model Roster {
+  id             String @id @default(cuid())
+  organizationId String
+  month          String
+  version        Int
+  status         RosterStatus @default(DRAFT)
+  source         String
+  createdAt      DateTime @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  assignments    Assignment[]
+  events         RosterEvent[]
+  @@unique([organizationId, id])
+  @@unique([organizationId, month, version])
+}
+
+model Assignment {
+  organizationId String
+  rosterId       String
+  processId      String
+  employeeId     String
+  date           DateTime @db.Date
+  roster         Roster @relation(fields: [organizationId, rosterId], references: [organizationId, id])
+  process        Process @relation(fields: [organizationId, processId], references: [organizationId, id])
+  employee       Employee @relation(fields: [organizationId, employeeId], references: [organizationId, id])
+  @@id([organizationId, rosterId, date, employeeId])
+}
+
+model RosterEvent {
+  id             String @id @default(cuid())
+  organizationId String
+  rosterId       String
+  subject        String
+  action         String
+  details        Json
+  createdAt      DateTime @default(now())
+  roster         Roster @relation(fields: [organizationId, rosterId], references: [organizationId, id])
+  @@index([organizationId, rosterId, createdAt])
+}
+
+model PasswordAccount {
+  email          String @id
+  passwordHash   String
+  subject        String @unique @default(cuid())
+  organizationId String
+  sessions       PasswordSession[]
+}
+
+model PasswordSession {
+  digest    String @id
+  email     String
+  expiresAt DateTime
+  account   PasswordAccount @relation(fields: [email], references: [email], onDelete: Cascade)
+  @@index([expiresAt])
+}
+
+
+model LoginAttempt {
+  key         String @id
+  failures    Int
+  strikes     Int
+  lockedUntil DateTime?
+  expiresAt   DateTime
+  @@index([expiresAt])
+}
