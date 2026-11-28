@@ -88,9 +88,14 @@ export function WorkforceManager() {
       <p role="status">{message}</p>
       {settings && <>
         <div className="planner-form">
-          <label>Record type <select value={group} disabled={pending} onChange={(event) => { setGroup(event.target.value as Group); setSelected(""); setMessage(""); }}>
-            {groups.map(({ key, label }) => <option key={key} value={key}>{label}</option>)}
-          </select></label>
+          <div className="workforce-sections" role="group" aria-label="Record type">
+            {groups.map(({ key, label }) => (
+              <button key={key} type="button" aria-pressed={group === key} disabled={pending}
+                onClick={() => { setGroup(key); setSelected(""); setMessage(""); }}>
+                {label}
+              </button>
+            ))}
+          </div>
           <label>Record <select value={selected} disabled={pending} onChange={(event) => { setSelected(event.target.value); setMessage(""); }}>
             <option value="">Create new</option>
             {rows.map((entry) => <option key={entry.id} value={entry.id}>{entry.name ?? (settings.employees.find(({ id }) => id === entry.employeeId)?.name ?? "Employee") + " · " + String(entry.from).slice(0, 10)}</option>)}

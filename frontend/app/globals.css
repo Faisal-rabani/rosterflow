@@ -457,3 +457,42 @@ section[id], footer[id] { scroll-margin-top: 92px; }
   .entry-mobile-brand { display: inline-flex; margin-bottom: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .auth-submit { transition: none; } }
+
+.manager-shell { min-height: 100svh; display: grid; grid-template-columns: 235px minmax(0, 1fr); background: #eef1e8; }
+.manager-sidebar {
+  position: sticky; top: 0; align-self: start; min-width: 0; min-height: 100svh; padding: 24px 16px;
+  display: flex; flex-direction: column; gap: 30px; background: #132e26; color: #f6f8ed;
+}
+.manager-brand { width: fit-content; padding-inline: 6px; }
+.manager-desktop-nav .label { padding-left: 9px; margin-bottom: 9px; color: #adbfaf; }
+.manager-links { display: grid; gap: 5px; }
+.manager-links a { display: flex; align-items: center; gap: 10px; padding: 11px; border: 1px solid transparent; border-radius: 9px; font-weight: 600; }
+.manager-links a:hover { background: #ffffff12; }
+.manager-links a[aria-current="page"] { background: #d5e5a6; color: #132e26; }
+.manager-nav-icon { width: 20px; text-align: center; }
+.manager-account { display: grid; gap: 8px; margin-top: auto; padding: 13px 7px 0; border-top: 1px solid #ffffff30; font-size: .88rem; }
+.manager-account button { border: 0; padding: 0; background: transparent; color: inherit; text-align: left; }
+.manager-account a:hover, .manager-account button:hover { text-decoration: underline; }
+.manager-mobile-nav { display: none; }
+.manager-content { min-width: 0; width: min(100%, 1450px); padding: clamp(20px, 4vw, 58px); }
+.manager-heading { margin-bottom: 22px; }
+.manager-heading .label { margin-bottom: 9px; color: var(--muted); }
+.manager-heading h1 { margin-bottom: 10px; font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -.055em; }
+.manager-heading p:last-child { color: var(--muted); line-height: 1.55; }
+.manager-content .workspace-panel { min-width: 0; }
+.workforce-sections { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 7px; }
+.workforce-sections button { min-height: 40px; border: 1px solid #a9b9a5; border-radius: 7px; padding: 6px 11px; background: #f5f7ee; color: var(--pine); }
+.workforce-sections button[aria-pressed="true"] { background: var(--pine); color: var(--ivory); }
+@media (max-width: 760px) {
+  .manager-shell { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .manager-sidebar { z-index: 5; min-height: auto; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; }
+  .manager-brand { padding: 0; font-size: 1rem; }
+  .manager-brand img { width: 29px; height: 29px; }
+  .manager-desktop-nav { display: none; }
+  .manager-mobile-nav { display: block; margin-left: auto; }
+  .manager-mobile-nav summary { cursor: pointer; padding: 8px 10px; border: 1px solid #ffffff66; border-radius: 7px; }
+  .manager-mobile-nav .manager-links { position: absolute; inset: 100% 0 auto; background: #132e26; padding: 10px 14px 14px; box-shadow: 0 12px 24px #142d2650; }
+  .manager-account { margin: 0; padding: 0; border: 0; }
+  .manager-account > a { display: none; }
+  .manager-account button { min-height: 42px; }
+}
