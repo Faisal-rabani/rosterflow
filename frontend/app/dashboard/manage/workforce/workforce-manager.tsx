@@ -1,19 +1,14 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import type { WorkforceSection } from "../../../../lib/workforce-sections";
 
 type RecordData = { id: string; name?: string; [key: string]: unknown };
 type Settings = { pods: RecordData[]; brands: (RecordData & { processes: RecordData[] })[]; employees: RecordData[]; leave: RecordData[] };
-type Group = "pods" | "brands" | "processes" | "employees" | "leave";
-const groups: { key: Group; label: string }[] = [
-  { key: "pods", label: "Pods" }, { key: "brands", label: "Brands" }, { key: "processes", label: "Processes" },
-  { key: "employees", label: "Employees" }, { key: "leave", label: "Leave" },
-];
 const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
-export function WorkforceManager() {
+export function WorkforceManager({ group }: { group: WorkforceSection }) {
   const [settings, setSettings] = useState<Settings>();
-  const [group, setGroup] = useState<Group>("pods");
   const [selected, setSelected] = useState("");
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
@@ -88,14 +83,6 @@ export function WorkforceManager() {
       <p role="status">{message}</p>
       {settings && <>
         <div className="planner-form">
-          <div className="workforce-sections" role="group" aria-label="Record type">
-            {groups.map(({ key, label }) => (
-              <button key={key} type="button" aria-pressed={group === key} disabled={pending}
-                onClick={() => { setGroup(key); setSelected(""); setMessage(""); }}>
-                {label}
-              </button>
-            ))}
-          </div>
           <label>Record <select value={selected} disabled={pending} onChange={(event) => { setSelected(event.target.value); setMessage(""); }}>
             <option value="">Create new</option>
             {rows.map((entry) => <option key={entry.id} value={entry.id}>{entry.name ?? (settings.employees.find(({ id }) => id === entry.employeeId)?.name ?? "Employee") + " · " + String(entry.from).slice(0, 10)}</option>)}

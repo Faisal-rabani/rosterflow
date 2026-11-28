@@ -1,14 +1,5 @@
-import { WorkforceManager } from "./workforce-manager";
+import { redirect } from "next/navigation";
 
 export default function WorkforcePage() {
-  return (
-    <>
-      <header className="manager-heading">
-        <p className="label">Operations</p>
-        <h1>Workforce settings</h1>
-        <p>Manage the people, brands, and staffing rules used by your rosters.</p>
-      </header>
-      <WorkforceManager />
-    </>
-  );
+  redirect("/dashboard/manage/workforce/employees");
 }
