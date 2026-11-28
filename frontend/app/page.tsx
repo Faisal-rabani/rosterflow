@@ -88,9 +88,9 @@ export default function Home() {
         <div className="wrap footer-content">
           <div className="footer-grid reveal">
             <div>
-              <p className="label">Contact</p>
-              <h2 id="contact-title">Talk to Faisal<br />about RosterFlow.</h2>
-              {contactEmail && <a className="button" href={"mailto:" + encodeURIComponent(contactEmail)}>Email Faisal <span aria-hidden="true">↗</span></a>}
+              {contactEmail && <p className="label">Contact</p>}
+              <h2 id="contact-title">Plan coverage with confidence.</h2>
+              {contactEmail && <a className="button" href={"mailto:" + encodeURIComponent(contactEmail)}>Contact RosterFlow <span aria-hidden="true">↗</span></a>}
             </div>
             <nav aria-label="Footer navigation">
               <p className="label">Explore</p>
@@ -100,7 +100,7 @@ export default function Home() {
     
         </nav>
           </div>
-          <p className="footer-credit">A project by Faisal</p>
+          <p className="footer-credit">© RosterFlow</p>
           <a className="footer-wordmark" href="#top" aria-label="RosterFlow, back to top">RosterFlow</a>
         </div>
       </footer>
