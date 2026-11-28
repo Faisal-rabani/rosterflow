@@ -6,10 +6,9 @@ const links = [
   ["#workflow", "Workflow"],
   ["#coverage", "Roster demo"],
   ["#contact", "Contact"],
-  ["/login", "Open workspace"],
 ];
 
-export function MobileNavigation() {
+export function MobileNavigation({ loginHref }: { loginHref: string }) {
   const drawer = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
@@ -42,7 +41,7 @@ export function MobileNavigation() {
           <button className="drawer-close" type="button" aria-label="Close menu" onClick={closeMenu}>×</button>
         </div>
         <nav className="drawer-links" aria-label="Mobile navigation">
-          {links.map(([href, label]) => (
+          {[...links, [loginHref, "Open workspace"]].map(([href, label]) => (
             <a key={href} href={href} onClick={closeMenu}>{label}<span aria-hidden="true">↗</span></a>
           ))}
         </nav>
@@ -50,4 +49,3 @@ export function MobileNavigation() {
     </>
   );
 }
-

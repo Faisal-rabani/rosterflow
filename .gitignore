@@ -8,3 +8,9 @@ dist/
 /output/
 .env.*
 !.env.example
+
+/landing/out/
+/landing/public/
+/landing/next-env.d.ts
+/landing/tsconfig.json
+/landing/AGENTS.md

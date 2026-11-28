@@ -10,6 +10,7 @@ const steps = [
 export default function Home() {
   const contactEmail = process.env.ROSTERFLOW_CONTACT_EMAIL?.trim();
 
+  const loginHref = process.env.NEXT_PUBLIC_WORKSPACE_URL ? process.env.NEXT_PUBLIC_WORKSPACE_URL + "/login" : "/login";
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -19,9 +20,9 @@ export default function Home() {
           <div className="nav-links">
             <a href="#workflow">Workflow</a>
             <a href="#coverage">Roster demo</a>
-            <a className="nav-contact" href="/login">Open workspace <span aria-hidden="true">↗</span></a>
+            <a className="nav-contact" href={loginHref}>Open workspace <span aria-hidden="true">↗</span></a>
           </div>
-          <MobileNavigation />
+          <MobileNavigation loginHref={loginHref} />
         </nav>
       </header>
       <main id="main">
@@ -106,8 +107,3 @@ export default function Home() {
     </>
   );
 }
-
-
-
-
-

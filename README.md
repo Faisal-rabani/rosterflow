@@ -78,3 +78,18 @@ Both services build from the repository root so npm can use the workspace lockfi
 Check the API /health endpoint, then test signup, sign-in and roster generation
 on the frontend. The Blueprint uses free compute. Free services can sleep
 when idle, so wait for both services to start before testing.
+
+### Static landing page on Render
+
+To serve the public landing page through Render's CDN, create a separate
+**Static Site** from the main branch. Leave Root Directory empty.
+
+- Build Command: npm ci --include=dev && npm run build:landing
+- Publish Directory: landing/out
+- Environment: NEXT_PUBLIC_WORKSPACE_URL is the public HTTPS origin of the
+  Next.js Web Service that serves signup, sign-in, and the dashboard.
+
+The static build shares the existing landing UI and assets. It links **Open
+workspace** to the Next.js Web Service. Use that service's public origin for
+NEXT_PUBLIC_WORKSPACE_URL. The Express API URL belongs in ROSTERFLOW_API_URL
+on the Next.js Web Service.
